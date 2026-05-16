@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+
+
+
+{% block content %}
+
+  <form>
+
+
+  <div class="container" style="margin-left:18px;">
+
+  <div class="form-row">
+    <div class="form-group col-md-2">
+      <label for="inputID">ID</label>
+      <input type="text" class="form-control" id="inputID" placeholder="Escriba el ID del trabajador">
+    </div>
+
+    <div class="form-group col-md-3 ml-4">
+      <label for="datetime">Fecha y hora</label>
+      <input type="datetime-local" class="form-control" name="datetime" id="datetime">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group col-md-4">
+      <label for="nombre">Nombre</label>
+      <input type="text" class="form-control" id="nombre" placeholder="nombre completo del trabajador">
+    </div>
+
+    <div class="form-group col-md-3">
+      <label for="Documento">Cédula</label>
+      <input type="text" class="form-control" id="Documento" placeholder="numero de documento">
+    </div>
+    
+    <div class="form-group col-md-3">
+      <label for="Puesto">Puesto</label>
+      <input type="text" class="form-control" id="Puesto" placeholder="ingrese puesto de trabajo">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group col-md-14">
+        <label for="Arma">tipo deArma</label>
+        <input type="text" class="form-control" id="Arma" placeholder="ingrese el tipo de arma">
+      </div>
+      <div class="form-row">
+      <div class="form-group col-md-14">
+        <label for="Arma">Marca de Arma</label>
+        <input type="text" class="form-control" id="Arma" placeholder="ingrese la marca de arma">
+      </div>
+      <div class="form-group col-md-14">
+        <label for="serialA">Serial de arma</label>
+        <input type="text" class="form-control" id="Arma" placeholder="ingrese el serial de arma">
+      </div>
+
+      <div class="form-group col-md-14">
+        <label for="Cantcart">Cantidad de cartuchos</label>
+        <input type="number" class="form-control" id="Cantcar" placeholder="N° cartuchos">
+      </div>
+
+
+
+    </div>
+    
+
+
+  </div>
+
+</div>
+    
+
+
+
+
+
+
+
+
+
+
+   </div>
+
+
+
+
+
+  
+</body>
+</html>
+{% endblock content %}
