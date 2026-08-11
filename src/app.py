@@ -1,49 +1,17 @@
 from flask import Flask, render_template
-
-app = Flask (__name__)
-
+from src import create_app
 
 
-
-
-
-@app.route("/")
-def index():
-    return render_template('index.html')
-
-@app.route("/index")
-def indexin():
-    return render_template('index.html')
-
-@app.route("/Crearrevista")
-def revistadesupervision():
-    return render_template('crearrevista.html')
-
-@app.route("/VerRevista")
-def verrevista():
-    return render_template('verrevista.html')
-
-
-
-@app.route("/CrearPuesto")
-def crearpuestesito():
-    return render_template('crearPuesto.html')
-
-
-@app.route("/VerPuesto")
-def verpuesto():
-    return render_template('verPuesto.html')
-
-
-@app.route("/CrearRevista")
-def crearrevista():
-    return render_template('crearRevista.html')
-
-
-
+app = create_app('development')
 
 
 
 if __name__== '__main__':
-    app.run(debug=True)
+    print('frontend corriendo en http://127.0.0.1:5001')
+    app.run(debug=True, port=5001)
+
+
+
+
+
 

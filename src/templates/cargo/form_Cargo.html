@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block content %}
+   <form method="POST">
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="nombre_cargo">Nombre</label>
+        <input type="text" class="form-control" id="nombre_cargo" name="nombre_cargo" placeholder="Escriba el nombre del cargo">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+   </form>
+{% endblock content %}

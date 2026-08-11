@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block content %}
+   <form method="POST">
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="nombre_tipo_armamento">Nombre de tipo de armamento</label>
+        <input type="text" class="form-control" id="nombre_tipo_armamento" name="nombre_tipo_armamento" placeholder="Escriba el nombre del tipo de armamento">
+      </div>
+      <div class="form-group col-md-6">
+        <label for="descripcion_tipo_armamento">Descripción</label>
+        <input type="text" class="form-control" id="descripcion_tipo_armamento" name="descripcion_tipo_armamento" placeholder="Escriba la descripción del tipo de armamento">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="encargado_puesto">Encargado</label>
+        <input type="text" class="form-control" id="encargado_puesto" name="encargado_puesto" placeholder="Escriba el nombre del encargado">
+      </div>
+      <div class="form-group col-md-6">
+        <label for="numero_encargado">Telefono</label>
+        <input type="text" class="form-control" id="numero_encargado" name="numero_encargado" placeholder="Escriba el numero de telefono del encargado">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="nit_puesto">Nit de puesto</label>
+        <input type="text" class="form-control" id="nit_puesto" name="nit_puesto" placeholder="Escriba el nit del puesto">
+      </div>
+      <div class="form-group col-md-6">
+        <label for="email_puesto">Email</label>
+        <input type="email" class="form-control" id="email_puesto" name="email_puesto" placeholder="Escriba el email del puesto">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="descripcion_puesto">Descripcion</label>
+        <input type="text" class="form-control" id="descripcion_puesto" name="descripcion_puesto" placeholder="Escriba la descripcion del puesto">
+      </div>
+      <div class="form-group col-md-6">
+        <label for="georef_puesto">Georeferencia</label>
+        <input type="text" class="form-control" id="georef_puesto" name="georef_puesto" placeholder="Escriba la georeferencia del puesto">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="id_armamento_puesto">Armamento</label>
+        <input type="text" class="form-control" id="id_armamento_puesto" name="id_armamento_puesto" placeholder="Escriba el armamento del puesto">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+   </form>
+{% endblock content %}

@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<form method="POST">
+
+    <table class="table table-striped table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th scope="col">ID_Tipo_Armamento</th>
+                <th scope="col">Tipo_de_Armamento</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% if tipos_armamento %}
+
+                {% for tipo in tipos_armamento %}
+                <tr>
+                    <th scope="row">{{ tipo.id_tipo_armamento }}</th>
+                    <td>{{ tipo.nombre }}</td>
+                </tr>
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+                    <td colspan="2" class="text-center">No hay tipos de armamento registrados.</td>
+                </tr>
+
+            {% endif %}
+       </tbody>
+   </table>
+
+   {% endblock content %}

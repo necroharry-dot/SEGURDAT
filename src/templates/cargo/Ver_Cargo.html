@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<table class="table table-striped table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th scope="col">ID_Cargo</th>
+            <th scope="col">Cargo</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% if cargos %}
+
+            {% for cargo in cargos %}
+            <tr>
+                <th scope="row">{{ cargo.id_cargo }}</th>
+                <td>{{ cargo.nombre_cargo }}</td>
+            </tr>
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+                <td colspan="2" class="text-center">No hay cargos registrados.</td>
+            </tr>
+
+        {% endif %}
+    </tbody>
+</table>
+
+{% endblock content %}

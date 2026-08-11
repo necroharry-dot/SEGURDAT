@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block content %}
+   <form method="POST">
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="nombre_tipo_armamento">Nombre</label>
+        <input type="text" class="form-control" id="nombre_tipo_armamento" name="nombre_tipo_armamento" placeholder="Escriba el nombre del tipo de armamento">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+   </form>
+{% endblock content %}

@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %}{% if tipo_comunicacion %}Editar{% else %}Nuevo{% endif %} Tipo de Comunicación{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{% if tipo_comunicacion %}Editar{% else %}Nuevo{% endif %} Tipo de Comunicación</h2>
+
+
+    <form method="POST" action="
+        {% if tipo_comunicacion %}
+            {{ url_for('tipo_comunicacion.editar', id_tipo_comunicacion=tipo_comunicacion.id_tipo_comunicacion) }}
+        {% else %}
+            {{ url_for('tipo_comunicacion.nuevo') }}
+        {% endif %}
+    ">
+        <div class="mb-3">
+            <label for="nombre_Tcomunicacion" class="form-label">Nombre</label>
+            <input type="text"
+                   class="form-control"
+                   id="nombre_Tcomunicacion"
+                   name="nombre_Tcomunicacion"
+                   value="{{ tipo_comunicacion.nombre_Tcomunicacion if tipo_comunicacion else '' }}"
+                   required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="{{ url_for('tipo_comunicacion.index') }}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<form method="POST">
+
+    <table class="table table-striped table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Nombre de puesto</th>
+                <th scope="col">Dirección</th>
+                <th scope="col">Encargado</th>
+                <th scope="col">Teléfono</th>
+                <th scope="col">NIT del puesto</th>
+                <th scope="col">Email</th>
+                <th scope="col">Descripción</th>
+                <th scope="col">Georreferencia</th>
+                <th scope="col">Armamento</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% if puestos %}
+
+                {% for puesto in puestos %}
+                <tr>
+                    <th scope="row">{{ puesto.id }}</th>
+                    <td>{{ puesto.nombre_puesto }}</td>
+                    <td>{{ puesto.direccion_puesto }}</td>
+                    <td>{{ puesto.encargado_puesto }}</td>
+                    <td>{{ puesto.numero_encargado }}</td>
+                    <td>{{ puesto.nit_puesto }}</td>
+                    <td>{{ puesto.email_puesto }}</td>
+                    <td>{{ puesto.descripcion_puesto }}</td>
+                    <td>{{ puesto.georef_puesto }}</td>
+                    <td>{{ puesto.id_armamento_puesto }}</td>
+                </tr>
+                {% endfor %}
+
+            {% else %}
+
+                <!-- Datos de prueba -->
+                <tr>
+                    <th scope="row">3546</th>
+                    <td>Premium Plaza</td>
+                    <td>Cra 45 # 36-56</td>
+                    <td>Daniel Alfonso Rivas</td>
+                    <td>6045873245</td>
+                    <td>3125486382</td>
+                    <td>puesto@premium.com</td>
+                    <td>Puesto queda sobre la vía ferrocarril</td>
+                    <td>6.2442,-75.5812</td>
+                    <td>Sí</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">2506</th>
+                    <td>Bosque Plaza</td>
+                    <td>Calle 29 # 36-56</td>
+                    <td>Cecilio Bustamante</td>
+                    <td>6045286426</td>
+                    <td>3145869875</td>
+                    <td>bosque@videc.com</td>
+                    <td>Puesto cerca de la Universidad de Antioquia</td>
+                    <td>6.2670,-75.5678</td>
+                    <td>No</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">4113</th>
+                    <td>Mundimotos</td>
+                    <td>Diag. 14 # 36-56</td>
+                    <td>Cristian Camilo Jaramillo</td>
+                    <td>6044417868</td>
+                    <td>3185236382</td>
+                    <td>mundimotos@videc.com</td>
+                    <td>Puesto queda en el sector de La Balladera</td>
+                    <td>6.2300,-75.5900</td>
+                    <td>Sí</td>
+                </tr>
+
+            {% endif %}
+
+        </tbody>
+
+    </table>
+
+</form>
+
+{% endblock content %}

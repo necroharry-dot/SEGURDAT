@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Nuevo Usuario</h2>
+    <a href="{{ url_for('usuarios.index') }}" class="btn btn-secondary">Volver</a>
+</div>
+
+<form method="POST">
+
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="nombre">Nombre</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" required>
+        </div>
+        <div class="form-group col-md-6">
+            <label for="documento_identidad">Documento de Identidad</label>
+            <input type="text" class="form-control" id="documento_identidad" name="documento_identidad" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="celular">Celular</label>
+            <input type="text" class="form-control" id="celular" name="celular" required>
+        </div>
+        <div class="form-group col-md-6">
+            <label for="fecha_nacimiento">Fecha de Nacimiento</label>
+            <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="edad">Edad</label>
+            <input type="number" class="form-control" id="edad" name="edad" required>
+        </div>
+        <div class="form-group col-md-6">
+            <label for="direccion">Dirección</label>
+            <input type="text" class="form-control" id="direccion" name="direccion" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="fecha_ingreso">Fecha de Ingreso</label>
+            <input type="date" class="form-control" id="fecha_ingreso" name="fecha_ingreso" required>
+        </div>
+        <div class="form-group col-md-6">
+            <label for="eps">EPS</label>
+            <input type="text" class="form-control" id="eps" name="eps" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="fondo_pension">Fondo de Pensión</label>
+            <input type="text" class="form-control" id="fondo_pension" name="fondo_pension" required>
+        </div>
+        <div class="form-group col-md-6">
+            <label for="id_cargo">Cargo</label>
+            <select class="form-control" id="id_cargo" name="id_cargo" required>
+                <option value="">Seleccione un cargo</option>
+                {% for cargo in cargos %}
+                <option value="{{ cargo.id_cargo }}">{{ cargo.nombre_cargo }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="usuario">Usuario</label>
+            <input type="text" class="form-control" id="usuario" name="usuario" required>
+        </div>
+        <div class="form-group col-md-6">
+            <label for="correo_electronico">Correo Electrónico</label>
+            <input type="email" class="form-control" id="correo_electronico" name="correo_electronico" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="contrasena">Contraseña</label>
+            <input type="password" class="form-control" id="contrasena" name="contrasena" required>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+
+</form>
+
+{% endblock content %}

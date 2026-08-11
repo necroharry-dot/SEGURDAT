@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+ 
+{% block content %}
+ 
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Comunicaciones Registradas</h2>
+    <a href="{{ url_for('comunicacion.nuevo') }}" class="btn btn-primary">Nueva Comunicación</a>
+</div>
+ 
+<table class="table table-striped table-bordered">
+    <thead class="thead-light">
+        <tr>
+            <th>Tipo de Comunicación</th>
+            <th>Número Serial</th>
+            <th>Modelo</th>
+            <th>IMEI</th>
+            <th>Estado</th>
+            <th>Fabricante</th>
+            <th>SIM Card</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for comunicacion in comunicaciones %}
+        <tr>
+            <td>{{ tipos_map.get(comunicacion.id_tipo_comunicacion, comunicacion.id_tipo_comunicacion) }}</td>
+            <td>{{ comunicacion.numero_serial }}</td>
+            <td>{{ comunicacion.modelo }}</td>
+            <td>{{ comunicacion.imei }}</td>
+            <td>{{ comunicacion.estado }}</td>
+            <td>{{ comunicacion.fabricante }}</td>
+            <td>{{ comunicacion.simcard }}</td>
+            <td>
+                <a href="{{ url_for('comunicacion.editar', id_comunicacion=comunicacion.id_comunicacion) }}"
+                   class="btn btn-sm btn-warning">Editar</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="8" class="text-center">No hay comunicaciones registradas</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+ 
+{% endblock content %}

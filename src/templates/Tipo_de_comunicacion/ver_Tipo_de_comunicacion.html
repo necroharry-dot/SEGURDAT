@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block title %}Tipos de Comunicación{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Tipos de Comunicación</h2>
+        <a href="{{ url_for('tipo_comunicacion.nuevo') }}" class="btn btn-primary">
+            Nuevo Tipo de Comunicación
+        </a>
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if tipos_comunicacion %}
+                {% for tipo in tipos_comunicacion %}
+                <tr>
+                    <td>{{ tipo.id_tipo_comunicacion }}</td>
+                    <td>{{ tipo.nombre_Tcomunicacion }}</td>
+                    <td>
+                        <a href="{{ url_for('tipo_comunicacion.editar', id_tipo_comunicacion=tipo.id_tipo_comunicacion) }}"
+                           class="btn btn-sm btn-warning">
+                            Editar
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="3" class="text-center">No hay tipos de comunicación registrados</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

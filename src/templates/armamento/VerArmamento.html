@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Armamento</h2>
+    <a href="{{ url_for('armamento.nuevo') }}" class="btn btn-primary">Nuevo Armamento</a>
+</div>
+
+<form method="GET">
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <input type="text" class="form-control" name="q" value="{{ q }}" placeholder="Buscar">
+        </div>
+        <div class="form-group col-md-2">
+            <button type="submit" class="btn btn-secondary">Buscar</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-striped table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Número Serial</th>
+            <th scope="col">Número Salvo</th>
+            <th scope="col">Fecha Vencimiento</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Calibre</th>
+            <th scope="col">Fabricante</th>
+            <th scope="col">Número Cartuchos</th>
+            <th scope="col">Tipo de Armamento</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% if armamentos %}
+
+            {% for armamento in armamentos %}
+            <tr>
+                <th scope="row">{{ armamento.id_armamento }}</th>
+                <td>{{ armamento.numero_serial }}</td>
+                <td>{{ armamento.numero_salvo }}</td>
+                <td>{{ armamento.fecha_vencimiento }}</td>
+                <td>{{ armamento.estado }}</td>
+                <td>{{ armamento.calibre }}</td>
+                <td>{{ armamento.fabricante }}</td>
+                <td>{{ armamento.numero_cartuchos }}</td>
+                <td>{{ armamento.id_tipo_armamento }}</td>
+            </tr>
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+                <td colspan="9" class="text-center">No hay armamento registrado.</td>
+            </tr>
+
+        {% endif %}
+
+    </tbody>
+</table>
+
+{% endblock content %}
