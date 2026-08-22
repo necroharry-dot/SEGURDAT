@@ -42,5 +42,8 @@
         {% endfor %}
     </tbody>
 </table>
- 
+
+{% set endpoint = 'comunicacion.index' %}
+{% include 'paginacion.html' with context %}
+
 {% endblock content %}

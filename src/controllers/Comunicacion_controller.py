@@ -1,25 +1,49 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from src.clients.api_client import APIClient, ApiError
+from src.controllers.auth_controller import login_required, cargos_required
 
 comunicacion_bp = Blueprint('comunicacion', __name__)
 
 
+def _client():
+    return APIClient(session.get('api_token'))
+
+
 def _get_tipos_comunicacion(client):
     try:
-        return client.get('/tipo_comunicacion/')
+        data = client.get('/tipo_comunicacion/')
+        return APIClient.as_list(data)
     except ApiError as e:
         flash(f'Error al obtener tipos de comunicación: {e}', 'error')
         return []
 
 
 @comunicacion_bp.route('/')
+@login_required
 def index():
-    client = APIClient()
+    q = request.args.get('q', '').strip()
+    page = request.args.get('page', 1, type=int)
+
+    params = {'page': page, 'per_page': 3}
+    if q:
+        params['q'] = q  # el backend debe soportar este filtro; si no, se puede filtrar en memoria
+
+    client = _client()
+
     try:
-        comunicaciones = client.get('/comunicacion/')
+        data = client.get('/comunicacion/', params=params)
+        comunicaciones = APIClient.as_list(data)
+        total_pages = data.get('total_pages', 1)
+        current_page = data.get('page', page)
+        has_next = data.get('has_next', False)
+        has_prev = data.get('has_prev', False)
     except ApiError as e:
+        flash(f'Error al obtener comunicaciones: {e.message}', 'danger')
         comunicaciones = []
-        flash(f'Error al obtener comunicaciones: {e}', 'error')
+        total_pages = 1
+        current_page = 1
+        has_next = False
+        has_prev = False
 
     tipos_comunicacion = _get_tipos_comunicacion(client)
     # Mapa id_tipo_comunicacion -> nombre, para mostrar el nombre en el listado
@@ -28,14 +52,19 @@ def index():
     return render_template(
         'comunicacion/ver_Comunicacion.html',
         comunicaciones=comunicaciones,
-        tipos_map=tipos_map
+        tipos_map=tipos_map,
+        q=q,
+        total_pages=total_pages,
+        current_page=current_page,
+        has_next=has_next,
+        has_prev=has_prev
     )
 
 
 @comunicacion_bp.route('/nuevo', methods=['GET', 'POST'])
+@login_required
 def nuevo():
-    client = APIClient()
-    tipos_comunicacion = _get_tipos_comunicacion(client)
+    tipos_comunicacion = _get_tipos_comunicacion(_client())
 
     if request.method == 'POST':
         data = {
@@ -48,7 +77,7 @@ def nuevo():
             'simcard': request.form.get('simcard'),
         }
         try:
-            client.post('/comunicacion/', data=data)
+            _client().post('/comunicacion/', data=data)
             flash('Comunicación creada exitosamente', 'success')
             return redirect(url_for('comunicacion.index'))
         except ApiError as e:
@@ -62,8 +91,9 @@ def nuevo():
 
 
 @comunicacion_bp.route('/editar/<int:id_comunicacion>', methods=['GET', 'POST'])
+@login_required
 def editar(id_comunicacion):
-    client = APIClient()
+    client = _client()
     tipos_comunicacion = _get_tipos_comunicacion(client)
 
     if request.method == 'POST':

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<!--
+  login.html — SEGURDAT
+  Plantilla independiente (NO extiende layout.html): antes de autenticarse
+  no tiene sentido mostrar la navbar con los módulos. Guárdala en
+  src/templates/login.html y renderízala desde tu auth_controller.py
+  (ej. return render_template('login.html')).
+
+  El <form> no tiene "action", así que postea a la misma URL con la que
+  se cargó la página (ej. GET/POST /login en tu auth_controller, que
+  internamente llama a APIClient().post('/auth/login', ...) igual que
+  el resto de tus controllers).
+
+  Supuesto: los campos se llaman "correo" y "password". Ajusta los
+  atributos "name" de los inputs si tu auth_routes.py espera otras claves
+  (ej. "email").
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión — SEGURDAT</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --sd-primary: #0d3b66;
+    --sd-primary-light: #145da0;
+    --sd-accent: #2fb8ac;
+    --sd-bg-1: #0d3b66;
+    --sd-bg-2: #145da0;
+  }
+
+  body.login-body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--sd-bg-1) 0%, var(--sd-bg-2) 55%, var(--sd-accent) 100%);
+    background-size: 200% 200%;
+    animation: sd-gradient-move 12s ease infinite;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+
+  @keyframes sd-gradient-move {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .login-wrapper {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+  }
+
+  .login-card {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    padding: 40px 36px 32px;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: sd-card-in 0.6s ease forwards;
+  }
+
+  @keyframes sd-card-in {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .login-brand {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .login-brand .badge-shield {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sd-primary), var(--sd-accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    color: #fff;
+    font-size: 26px;
+    box-shadow: 0 8px 18px rgba(13, 59, 102, 0.35);
+  }
+
+  .login-brand h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--sd-primary);
+    margin-bottom: 2px;
+  }
+
+  .login-brand p {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin: 0;
+  }
+
+  .form-group.sd-field {
+    position: relative;
+    margin-bottom: 22px;
+  }
+
+  .form-group.sd-field label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #495057;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+  }
+
+  .sd-input-group {
+    position: relative;
+  }
+
+  .sd-input-group i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #adb5bd;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+  }
+
+  .form-control.sd-control {
+    height: 48px;
+    padding-left: 42px;
+    padding-right: 42px;
+    border-radius: 10px;
+    border: 1.5px solid #e2e6ea;
+    background: #f8f9fb;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .form-control.sd-control:focus {
+    border-color: var(--sd-primary-light);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(20, 93, 160, 0.15);
+  }
+
+  .form-control.sd-control:focus ~ i,
+  .sd-input-group.is-focused i {
+    color: var(--sd-primary-light);
+  }
+
+  .sd-toggle-pass {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #adb5bd;
+    cursor: pointer;
+    padding: 4px 6px;
+  }
+  .sd-toggle-pass:hover { color: var(--sd-primary-light); }
+
+  .sd-field-error {
+    display: none;
+    font-size: 0.78rem;
+    color: #e5533d;
+    margin-top: 6px;
+  }
+  .sd-field-error.show { display: block; }
+
+  .form-control.sd-control.is-invalid {
+    border-color: #e5533d;
+    background: #fff6f5;
+  }
+
+  .sd-remember-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    font-size: 0.85rem;
+  }
+
+  .sd-remember-row a {
+    color: var(--sd-primary-light);
+    text-decoration: none;
+  }
+  .sd-remember-row a:hover { text-decoration: underline; }
+
+  .btn-sd-login {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--sd-primary), var(--sd-primary-light));
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    box-shadow: 0 10px 20px rgba(13, 59, 102, 0.25);
+  }
+  .btn-sd-login:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 24px rgba(13, 59, 102, 0.32);
+    color: #fff;
+  }
+  .btn-sd-login:disabled { opacity: 0.75; cursor: not-allowed; }
+
+  .sd-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: sd-spin 0.7s linear infinite;
+    display: none;
+  }
+  .sd-spinner.show { display: inline-block; }
+
+  @keyframes sd-spin { to { transform: rotate(360deg); } }
+
+  .sd-flash {
+    border-radius: 10px;
+    font-size: 0.85rem;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+  }
+
+  .login-footer-note {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+</style>
+</head>
+<body class="login-body">
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="badge-shield"><i class="fas fa-shield-halved"></i></div>
+      <h1>SEGURDAT</h1>
+      <p>Ingresa a tu cuenta para continuar</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="sd-flash alert alert-{{ 'danger' if category == 'error' else category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form id="sd-login-form" method="POST" novalidate>
+      <div class="form-group sd-field">
+        <label for="correo">Correo electrónico</label>
+        <div class="sd-input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" class="form-control sd-control" id="correo" name="correo" placeholder="usuario@segurdat.com" required autocomplete="username">
+        </div>
+        <div class="sd-field-error" data-error-for="correo">Ingresa un correo electrónico válido</div>
+      </div>
+
+      <div class="form-group sd-field">
+        <label for="password">Contraseña</label>
+        <div class="sd-input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" class="form-control sd-control" id="password" name="password" placeholder="••••••••" required autocomplete="current-password" minlength="6">
+          <button type="button" class="sd-toggle-pass" id="sd-toggle-pass" tabindex="-1">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <div class="sd-field-error" data-error-for="password">La contraseña debe tener al menos 6 caracteres</div>
+      </div>
+
+      <div class="sd-remember-row">
+        <label class="mb-0" style="display:flex; align-items:center; gap:6px; color:#495057;">
+          <input type="checkbox" name="recordarme" style="margin:0;"> Recordarme
+        </label>
+        <a href="#">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <button type="submit" class="btn btn-sd-login" id="sd-submit-btn">
+        <span class="sd-spinner" id="sd-spinner"></span>
+        <span id="sd-btn-text">Iniciar sesión</span>
+      </button>
+    </form>
+  </div>
+  <p class="login-footer-note">© SEGURDAT — Acceso restringido a personal autorizado</p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('sd-login-form');
+  var correo = document.getElementById('correo');
+  var password = document.getElementById('password');
+  var toggleBtn = document.getElementById('sd-toggle-pass');
+  var submitBtn = document.getElementById('sd-submit-btn');
+  var spinner = document.getElementById('sd-spinner');
+  var btnText = document.getElementById('sd-btn-text');
+
+  // Mostrar / ocultar contraseña
+  toggleBtn.addEventListener('click', function () {
+    var isPassword = password.type === 'password';
+    password.type = isPassword ? 'text' : 'password';
+    toggleBtn.innerHTML = isPassword
+      ? '<i class="fas fa-eye-slash"></i>'
+      : '<i class="fas fa-eye"></i>';
+  });
+
+  // Efecto de foco en el icono
+  [correo, password].forEach(function (input) {
+    input.addEventListener('focus', function () {
+      input.closest('.sd-input-group').classList.add('is-focused');
+    });
+    input.addEventListener('blur', function () {
+      input.closest('.sd-input-group').classList.remove('is-focused');
+    });
+  });
+
+  function setFieldError(input, show) {
+    var err = document.querySelector('[data-error-for="' + input.id + '"]');
+    input.classList.toggle('is-invalid', show);
+    if (err) err.classList.toggle('show', show);
+  }
+
+  function validEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  correo.addEventListener('input', function () {
+    if (correo.value) setFieldError(correo, !validEmail(correo.value));
+  });
+  password.addEventListener('input', function () {
+    if (password.value) setFieldError(password, password.value.length < 6);
+  });
+
+  // Validación al enviar + estado de carga en el botón
+  form.addEventListener('submit', function (e) {
+    var emailOk = validEmail(correo.value);
+    var passOk = password.value.length >= 6;
+
+    setFieldError(correo, !emailOk);
+    setFieldError(password, !passOk);
+
+    if (!emailOk || !passOk) {
+      e.preventDefault();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    spinner.classList.add('show');
+    btnText.textContent = 'Verificando...';
+    // El form sigue su envío normal (POST) hacia el backend vía tu auth_controller
+  });
+});
+</script>
+</body>
+</html>

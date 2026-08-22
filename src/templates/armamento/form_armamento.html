@@ -34,10 +34,10 @@
         <label for="estado">Estado</label>
         <select class="form-control" id="estado" name="estado" required>
           <option value="" {% if not armamento %}selected{% endif %} disabled>Seleccione un estado</option>
-          <option value="Activo" {% if armamento and armamento.estado == 'Activo' %}selected{% endif %}>Activo</option>
-          <option value="Inactivo" {% if armamento and armamento.estado == 'Inactivo' %}selected{% endif %}>Inactivo</option>
-          <option value="Mantenimiento" {% if armamento and armamento.estado == 'Mantenimiento' %}selected{% endif %}>Mantenimiento</option>
-          <option value="Dado de baja" {% if armamento and armamento.estado == 'Dado de baja' %}selected{% endif %}>Dado de baja</option>
+          <option value="Bueno" {% if armamento and armamento.estado == 'Bueno' %}selected{% endif %}>Bueno</option>
+          <option value="Regular" {% if armamento and armamento.estado == 'Regular' %}selected{% endif %}>Regular</option>
+          <option value="Malo" {% if armamento and armamento.estado == 'Malo' %}selected{% endif %}>Malo</option>
+          <option value="dado_de_baja" {% if armamento and armamento.estado == 'dado_de_baja' %}selected{% endif %}>Dado de baja</option>
         </select>
       </div>
     </div>
@@ -69,8 +69,8 @@
         <select class="form-control" id="id_tipo_armamento" name="id_tipo_armamento" required>
           <option value="" {% if not armamento %}selected{% endif %} disabled>Seleccione un tipo</option>
           {% for tipo in tipos_armamento %}
-          <option value="{{ tipo.id }}"
-            {% if armamento and armamento.id_tipo_armamento == tipo.id %}selected{% endif %}>
+          <option value="{{ tipo.id_tipo_armamento }}"
+            {% if armamento and armamento.id_tipo_armamento == tipo.id_tipo_armamento %}selected{% endif %}>
             {{ tipo.nombre }}
           </option>
           {% endfor %}

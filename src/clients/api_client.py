@@ -1,5 +1,5 @@
 import httpx
-from flask import current_app
+from flask import current_app, session
 
 
 class ApiError(Exception):
@@ -14,8 +14,9 @@ class APIClient:
     def __init__(self, token: str = None):
         self.base_url = current_app.config['API_BASE_URL']
         self.headers =  {'content-type': 'application/json'}
+        token = token or session.get("token")
         if token:
-            self.headers['X-Auto-Token'] = token
+            self.headers['Authorization'] = f'Bearer {token}'
 
     def _url(self, path: str) -> str:
         ful_url = f"{self.base_url.rstrip('/')}/{path.lstrip('/')}"
@@ -27,7 +28,7 @@ class APIClient:
             if response.status_code >= 400:
                 raise ApiError(f"El servidor respondió sin contenido (status {response.status_code})", response.status_code)
             return None
-
+    
         try:
             body = response.json()
         except Exception:

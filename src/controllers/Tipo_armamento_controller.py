@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, redirect, url_for, request, flash, session
 from src.clients.api_client import APIClient, ApiError
+from src.controllers.auth_controller import login_required, cargos_required
 
 tipo_armamento_bp = Blueprint('tipo_armamento', __name__)
 
@@ -9,6 +10,7 @@ def _client():
 
 
 @tipo_armamento_bp.route('/')
+@login_required
 def index():
     q = request.args.get('q', '').strip()
     try:

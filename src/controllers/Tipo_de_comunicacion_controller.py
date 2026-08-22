@@ -1,10 +1,12 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from src.clients.api_client import APIClient, ApiError
+from src.controllers.auth_controller import login_required, cargos_required
 
 tipo_comunicacion_bp = Blueprint('tipo_comunicacion', __name__, url_prefix='/tipo_comunicacion')
 
 
 @tipo_comunicacion_bp.route('/')
+@login_required
 def index():
     client = APIClient()
     try:
